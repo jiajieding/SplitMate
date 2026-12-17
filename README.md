@@ -1,38 +1,107 @@
-# SplitMate (BAXU 3113, Group B)
+# SplitMate
 
-Java Swing desktop app for sharing and settling house expenses. MVC, MySQL, Maven.
+**Housemate Expense Sharing and Smart Settlement System**
+BAXU 3113 Object Oriented Programming · Group B · S1G1
 
-## Setup (every member)
-1. Install XAMPP and start **MySQL**.
-2. Open phpMyAdmin → **SQL** tab → paste and run `database/splitmate_schema.sql`.
-3. Open this folder in NetBeans (File → Open Project) or IntelliJ. Maven downloads the libraries.
-4. If your MySQL has a password, change `src/main/resources/db.properties`.
-5. Run `splitmate.Main`.
+SplitMate is a Java Swing desktop application that lets housemates record shared expenses, split them fairly and settle debts with the fewest payments (Smart Settlement). It uses the MVC pattern, a MySQL database with 7 tables, JFreeChart for charts and OpenPDF for PDF reports.
 
-Demo logins (password for all: `password123`): `ali` (admin), `mei`, `bala`, `chao`, `dave`, `dina`.
+## Team
 
-## Structure
-| Package | What goes there |
+| Member | Name | Part |
+|---|---|---|
+| 1 | Cha Zhi Yi | Database, Log In, Manage Housemates, Recurring Bills |
+| 2 | Kamalli Ramachandran | Add Expense, Expense List, Manage Categories |
+| 3 | Ding Jia Jie | Smart Settlement, Settle Up |
+| 4 | Hong Wei Yu | Dashboards, Reports, JFreeChart charts, OpenPDF export |
+
+## What you need
+
+- **JDK 17 or newer** (17, 21 and later all work; the project compiles for Java 17)
+- **Eclipse IDE for Java Developers** (includes Maven support)
+- **XAMPP** (MySQL and phpMyAdmin)
+- **GitHub Desktop**
+
+## Setup (first time)
+
+1. **Get the code.** In GitHub Desktop: File → Clone repository → `SplitMate`.
+2. **Start the database server.** Open the XAMPP Control Panel and click **Start** next to **Apache** and **MySQL**.
+3. **Create the database.** Go to `http://localhost/phpmyadmin` → **SQL** tab → paste the whole of `database/splitmate_schema.sql` → **Go**.
+4. **Open the project in Eclipse.** File → Import → Maven → **Existing Maven Projects** → choose the `SplitMate` folder → Finish. Wait for the libraries to download.
+   Do not create a new Java project and copy files in: the libraries will not download.
+5. **Run it.** Open `src/main/java/splitmate/Main.java` → right-click → Run As → Java Application.
+
+If your MySQL has a password, put it in `src/main/resources/db.properties` on your computer only. **Never push a password**: this repository is public.
+
+### Demo accounts
+
+All passwords are `password123`.
+
+| Username | Role |
 |---|---|
-| `model` | Data classes. `User` is abstract; `Admin` and `Housemate` extend it. |
-| `dao` | ALL SQL. One DAO per table. |
-| `controller` | Rules and validation. Called by the views. |
-| `view` | Swing screens only. No SQL here. |
-| `util` | `DBConnection`, `PasswordHasher`, `Session`, `ValidationException` |
+| `ali` | House Admin |
+| `mei`, `bala`, `chao`, `dave` | Housemate |
+| `dina` | Housemate (owes RM30.00, for testing the remove warning) |
 
-## Team rules
-- Get the logged-in user with `Session.getCurrentUser()` (id, house id, role).
-- Money is `BigDecimal`, never `double`.
-- Soft delete = `UPDATE ... SET is_deleted = 1`. Always filter `is_deleted = 0` when listing.
-- Controllers throw `ValidationException` with a message the view can show as is.
-- Database tables use snake_case: `expense_share`, `recurring_bill`.
+### If Eclipse shows red errors
 
-## Who owns what
-| Member | Part |
-|---|---|
-| 1 | Database, login, Manage Housemates (done in this starter) |
-| 2 | Add Expense, Expense List |
-| 3 | Smart Settlement, Settle Up (can reuse `dao/BalanceDAO`) |
-| 4 | Dashboards, Reports, JFreeChart, OpenPDF |
+- Library errors: right-click the project → Maven → **Update Project** → OK.
+- Java version errors: Window → Preferences → Java → Installed JREs → tick a JDK 17 or newer.
 
-`AdminDashboardFrame` and `HousemateDashboardFrame` are placeholders for Member 4.
+## Project structure (MVC)
+
+```
+src/main/java/splitmate/
+├── Main.java        starts the app on the Log In screen
+├── model/           data classes: User (abstract), Admin, Housemate, House, ...
+├── dao/             ALL SQL, one DAO per table: UserDAO, HouseDAO, BalanceDAO, ...
+├── controller/      rules and validation: LoginController, HousemateController, ...
+├── view/            Swing screens only: LoginFrame, ManageHousematesFrame, ...
+└── util/            DBConnection, PasswordHasher, Session, ValidationException
+database/
+└── splitmate_schema.sql   creates all 7 tables + demo data
+```
+
+Database tables: `house`, `user`, `category`, `expense`, `expense_share`, `payment`, `recurring_bill`.
+
+## Coding rules
+
+- **SQL only in `dao` classes.** Never in screens or controllers.
+- **Money is `BigDecimal`**, never `double`.
+- **Soft delete**: set `is_deleted = 1` instead of deleting. Always filter `WHERE is_deleted = 0` when listing.
+- **Logged-in user**: `Session.getCurrentUser()` gives the user's id, house id and role.
+- **Errors**: controllers throw `ValidationException` with a message ready to show. Screens show it with `UiUtil.showWarning(...)` or `UiUtil.showError(...)`.
+- **Permissions**: check `user.canManageHousemates()` / `canManageHouseSettings()` rather than comparing role strings.
+- **Balances**: reuse `BalanceDAO.getNetBalance(userId)` (positive = is owed, negative = owes).
+- Name things clearly and follow the style of the existing files.
+
+## Database sync rules
+
+Everyone has their own local database. They stay in sync through `database/splitmate_schema.sql`.
+
+- **Structure must match** for everyone. **Test data can differ**: that is normal.
+- **Changing a table?** Edit `splitmate_schema.sql` (not only phpMyAdmin), test it, push it, and tell the group. Also post the `ALTER TABLE` line in the group chat so others can run just that line and keep their test data.
+- **Someone changed the database?** Pull, then either run their `ALTER TABLE` line or re-run the whole SQL file.
+- **Re-running the SQL file resets the database** to the demo data. Demo data the whole group needs goes in the `INSERT` section at the bottom of the file.
+- **Tell the group before editing the SQL file**, so two people don't edit it at the same time.
+
+## GitHub workflow
+
+1. **Before you start:** Fetch origin → Pull.
+2. **After each small piece of work:** tick your changed files, write a clear summary (e.g. `Add edit housemate dialog`), Commit to main, then **Push origin**.
+3. Push small and often, at least once a day.
+4. Got a conflict? Don't force anything. Ask the group first.
+
+## Status
+
+| Screen | Owner | Status |
+|---|---|---|
+| Log In | Member 1 | Done |
+| Manage Housemates | Member 1 | Done |
+| Recurring Bills | Member 1 | To do |
+| Add Expense | Member 2 | To do |
+| Expense List | Member 2 | To do |
+| Manage Categories | Member 2 | To do |
+| Settle Up (Smart Settlement) | Member 3 | To do |
+| Housemate Dashboard | Member 4 | Placeholder |
+| Admin Dashboard | Member 4 | Placeholder |
+| Reports + PDF export | Member 4 | To do |
