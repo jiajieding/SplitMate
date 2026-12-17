@@ -7,12 +7,14 @@ SplitMate is a Java Swing desktop application that lets housemates record shared
 
 ## Team
 
-| Member | Name | Part |
+Each member owns one part, from database to screen, so everyone can explain their own work in the video.
+
+| Member | Part | Main tasks |
 |---|---|---|
-| 1 | Cha Zhi Yi | Database, Log In, Manage Housemates, Recurring Bills |
-| 2 | Kamalli Ramachandran | Add Expense, Expense List, Manage Categories |
-| 3 | Ding Jia Jie | Smart Settlement, Settle Up |
-| 4 | Hong Wei Yu | Dashboards, Reports, JFreeChart charts, OpenPDF export |
+| Member 1 | Login & Housemates | Database setup, House and Housemate tables, login, add/edit/soft-delete housemates, GitHub repo |
+| Member 2 | Expenses | Add Expense screen, split calculation, Expense List with search and edit |
+| Member 3 | Smart Settlement | Balance calculation, settlement algorithm, Settle Up screen, Payment table |
+| Member 4 | Reports | Dashboard, JFreeChart spending chart, PDF statement |
 
 ## What you need
 
@@ -89,7 +91,7 @@ Everyone has their own local database. They stay in sync through `database/split
 1. **Before you start:** Fetch origin → Pull.
 2. **After each small piece of work:** tick your changed files, write a clear summary (e.g. `Add edit housemate dialog`), Commit to main, then **Push origin**.
 3. Push small and often, at least once a day.
-4. Got a conflict? Don't force anything. Ask the group first.
+4. Got a conflict? Don't force anything. Ask Member 1 (repo owner) first.
 
 ## Status
 
@@ -97,10 +99,10 @@ Everyone has their own local database. They stay in sync through `database/split
 |---|---|---|
 | Log In | Member 1 | Done |
 | Manage Housemates | Member 1 | Done |
-| Recurring Bills | Member 1 | To do |
 | Add Expense | Member 2 | To do |
 | Expense List | Member 2 | To do |
-| Manage Categories | Member 2 | To do |
+| Recurring Bills | Not assigned yet | To do |
+| Manage Categories | Not assigned yet | To do |
 | Settle Up (Smart Settlement) | Member 3 | To do |
 | Housemate Dashboard | Member 4 | Placeholder |
 | Admin Dashboard | Member 4 | Placeholder |
