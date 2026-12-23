@@ -40,6 +40,9 @@ public class AdminDashboardFrame extends JFrame {
         JButton categories = new JButton("Categories");
         JButton reports = new JButton("Reports");
         JButton logout = new JButton("Log Out");
+        JButton expenses = new JButton("Expenses");
+        expenses.addActionListener(e -> new ExpenseListFrame(this).setVisible(true));
+        buttons.add(expenses);
         buttons.add(manageHousemates);
         buttons.add(recurringBills);
         buttons.add(categories);

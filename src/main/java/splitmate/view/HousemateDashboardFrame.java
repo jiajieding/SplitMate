@@ -32,6 +32,9 @@ public class HousemateDashboardFrame extends JFrame {
 
         JButton logout = new JButton("Log Out");
         JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JButton expenses = new JButton("Expenses");
+        expenses.addActionListener(e -> new ExpenseListFrame(this).setVisible(true));
+        south.add(expenses);
         south.add(logout);
         root.add(south, BorderLayout.SOUTH);
         setContentPane(root);
