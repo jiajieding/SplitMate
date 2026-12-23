@@ -99,8 +99,8 @@ Everyone has their own local database. They stay in sync through `database/split
 |---|---|---|
 | Log In | Member 1 | Done |
 | Manage Housemates | Member 1 | Done |
-| Add Expense | Member 2 | To do |
-| Expense List | Member 2 | To do |
+| Add Expense | Member 2 | Done |
+| Expense List | Member 2 | Done |
 | Recurring Bills | Not assigned yet | To do |
 | Manage Categories | Not assigned yet | To do |
 | Settle Up (Smart Settlement) | Member 3 | To do |
