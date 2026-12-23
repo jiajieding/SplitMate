@@ -29,7 +29,8 @@ public final class DBConnection {
         }
         URL = props.getProperty("db.url", "jdbc:mysql://localhost:3306/splitmate");
         USER = props.getProperty("db.user", "root");
-        PASSWORD = props.getProperty("db.password", "");
+        PASSWORD = System.getenv().getOrDefault("SPLITMATE_DB_PASSWORD",
+                props.getProperty("db.password", ""));
     }
 
     private DBConnection() {
