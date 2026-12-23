@@ -31,8 +31,7 @@ public class AdminDashboardFrame extends JFrame {
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         root.add(UiUtil.title(houseName(me) + "   |   Admin: " + me.getFullName()),
                 BorderLayout.NORTH);
-        root.add(new JLabel("Dashboard content (Member 4) goes here.", JLabel.CENTER),
-                BorderLayout.CENTER);
+        root.add(new AdminSummaryPanel(), BorderLayout.CENTER);
 
         JPanel buttons = new JPanel(new GridLayout(3, 2, 10, 10));
         JButton manageHousemates = new JButton("Manage Housemates");
@@ -51,14 +50,14 @@ public class AdminDashboardFrame extends JFrame {
         manageHousemates.addActionListener(e -> new ManageHousematesFrame(this).setVisible(true));
         recurringBills.addActionListener(e -> UiUtil.showInfo(this, "Recurring Bills: coming soon."));
         categories.addActionListener(e -> UiUtil.showInfo(this, "Categories: coming soon."));
-        reports.addActionListener(e -> UiUtil.showInfo(this, "Reports: Member 4."));
+        reports.addActionListener(e -> new ReportsFrame(this).setVisible(true));
         logout.addActionListener(e -> {
             new LoginController().logout();
             new LoginFrame().setVisible(true);
             dispose();
         });
 
-        setSize(640, 420);
+        setSize(800, 600);
         setLocationRelativeTo(null);
     }
 

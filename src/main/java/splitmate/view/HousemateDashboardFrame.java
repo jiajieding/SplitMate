@@ -27,8 +27,7 @@ public class HousemateDashboardFrame extends JFrame {
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         root.add(UiUtil.title("Welcome, " + me.getFullName() + "   |   "
                 + AdminDashboardFrame.houseName(me)), BorderLayout.NORTH);
-        root.add(new JLabel("Dashboard content (Member 4) goes here.", JLabel.CENTER),
-                BorderLayout.CENTER);
+        root.add(new HousemateSummaryPanel(), BorderLayout.CENTER);
 
         JButton logout = new JButton("Log Out");
         JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -42,7 +41,7 @@ public class HousemateDashboardFrame extends JFrame {
             dispose();
         });
 
-        setSize(640, 420);
+        setSize(800, 600);
         setLocationRelativeTo(null);
     }
 }
