@@ -5,6 +5,7 @@ import splitmate.view.LoginFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+// Starts SplitMate on the Log In screen. 
 public class Main {
 
     public static void main(String[] args) {
