@@ -34,15 +34,20 @@ public class AdminDashboardFrame extends JFrame {
         root.add(new JLabel("Dashboard content (Member 4) goes here.", JLabel.CENTER),
                 BorderLayout.CENTER);
 
-        JPanel buttons = new JPanel(new GridLayout(3, 2, 10, 10));
+        JPanel buttons = new JPanel(new GridLayout(0, 2, 10, 10));
         JButton manageHousemates = new JButton("Manage Housemates");
         JButton recurringBills = new JButton("Recurring Bills");
         JButton categories = new JButton("Categories");
         JButton reports = new JButton("Reports");
         JButton logout = new JButton("Log Out");
         JButton expenses = new JButton("Expenses");
+        JButton settleUp = new JButton("Settle Up");
+        
         expenses.addActionListener(e -> new ExpenseListFrame(this).setVisible(true));
+        settleUp.addActionListener(e -> new SettleUpFrame(this).setVisible(true));
+        
         buttons.add(expenses);
+        buttons.add(settleUp);
         buttons.add(manageHousemates);
         buttons.add(recurringBills);
         buttons.add(categories);
