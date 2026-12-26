@@ -13,8 +13,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * TEMPORARY Housemate Dashboard so login can be tested.
- * Member 4 replaces the centre with the real dashboard (totals, pie chart, recent expenses).
+ * Housemate Dashboard.
+ * Summary panel in the centre (totals, pie chart, recent expenses): Kamali.
+ * Frame and Log Out: Jiajie.
  */
 public class HousemateDashboardFrame extends JFrame {
 

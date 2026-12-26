@@ -1,6 +1,7 @@
 package splitmate.view;
 
 import splitmate.controller.LoginController;
+import splitmate.controller.RecurringBillController;
 import splitmate.model.User;
 import splitmate.util.ValidationException;
 
@@ -12,6 +13,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.sql.SQLException;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -105,10 +107,27 @@ public class LoginFrame extends JFrame {
     }
 
     private void openDashboard(User user) {
+        addThisMonthsBills(user);
         JFrame next = user.canManageHousemates()
                 ? new AdminDashboardFrame()
                 : new HousemateDashboardFrame();
         next.setVisible(true);
         dispose();
+    }
+
+    /**
+     * Adds any recurring bills due this month to Expenses (rent, Wi-Fi ...).
+     * Runs at every login, so it happens no matter who opens the app first.
+     * A problem here must never stop someone from logging in.
+     */
+    private void addThisMonthsBills(User user) {
+        try {
+            List<String> created = new RecurringBillController().generateDueBills(user.getHouseId());
+            if (!created.isEmpty()) {
+                UiUtil.showInfo(this, "Recurring bills added to Expenses:\n- " + String.join("\n- ", created));
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
     }
 }

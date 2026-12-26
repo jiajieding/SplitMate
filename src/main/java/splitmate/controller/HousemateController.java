@@ -1,6 +1,7 @@
 package splitmate.controller;
 
 import splitmate.dao.BalanceDAO;
+import splitmate.dao.RecurringBillDAO;
 import splitmate.dao.UserDAO;
 import splitmate.model.HousemateSummary;
 import splitmate.model.Role;
@@ -26,6 +27,7 @@ public class HousemateController {
 
     private final UserDAO userDAO = new UserDAO();
     private final BalanceDAO balanceDAO = new BalanceDAO();
+    private final RecurringBillDAO recurringBillDAO = new RecurringBillDAO();
 
     /** Everyone currently in the admin's house, with their balance. */
     public List<HousemateSummary> getHousemates() throws SQLException {
@@ -114,6 +116,12 @@ public class HousemateController {
             throw new ValidationException(target.getFullName()
                     + " still has an unsettled balance (RM " + balance.toPlainString() + ").\n"
                     + "Ask them to settle before removing the account.");
+        }
+        List<String> bills = recurringBillDAO.findActiveNamesByPayer(target.getUserId());
+        if (!bills.isEmpty()) {
+            throw new ValidationException(target.getFullName() + " pays the recurring bill"
+                    + (bills.size() == 1 ? " " : "s ") + String.join(", ", bills) + ".\n"
+                    + "Choose a new payer in Recurring Bills before removing them.");
         }
         userDAO.softDelete(target.getUserId());
     }

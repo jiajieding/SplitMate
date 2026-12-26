@@ -16,9 +16,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * TEMPORARY Admin Dashboard so Member 1 can test login and Manage Housemates.
- * Member 4 will replace the centre of this screen with the real dashboard
- * (spending total, balances, overdue shares). Keep the button wiring.
+ * Admin Dashboard.
+ * Summary panel and charts in the centre: Kamali.
+ * Frame, Log Out and the Manage Housemates, Recurring Bills and Categories buttons: Jiajie.
  */
 public class AdminDashboardFrame extends JFrame {
 
@@ -56,8 +56,8 @@ public class AdminDashboardFrame extends JFrame {
         setContentPane(root);
 
         manageHousemates.addActionListener(e -> new ManageHousematesFrame(this).setVisible(true));
-        recurringBills.addActionListener(e -> UiUtil.showInfo(this, "Recurring Bills: coming soon."));
-        categories.addActionListener(e -> UiUtil.showInfo(this, "Categories: coming soon."));
+        recurringBills.addActionListener(e -> new RecurringBillsFrame(this).setVisible(true));
+        categories.addActionListener(e -> new ManageCategoriesFrame(this).setVisible(true));
         reports.addActionListener(e -> new ReportsFrame(this).setVisible(true));
         logout.addActionListener(e -> {
             new LoginController().logout();

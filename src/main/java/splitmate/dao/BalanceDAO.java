@@ -13,8 +13,8 @@ import java.sql.SQLException;
  * Works out a user's net balance from the expense, expense_share and payment tables.
  * Positive = others owe this user. Negative = this user owes others.
  *
- * Member 1 uses it for the "unsettled balance" check before removing a housemate.
- * Member 3 (Smart Settlement) can reuse it or replace it with their own version.
+ * Jiajie uses it for the "unsettled balance" check before removing a housemate.
+ * Zhiyee (Smart Settlement) can reuse it or replace it with their own version.
  */
 public class BalanceDAO {
 

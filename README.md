@@ -9,12 +9,12 @@ SplitMate is a Java Swing desktop application that lets housemates record shared
 
 Each member owns one part, from database to screen, so everyone can explain their own work in the video.
 
-| Member | Part | Main tasks |
+| Name | Part | Main tasks |
 |---|---|---|
-| Member 1 | Login & Housemates | Database setup, House and Housemate tables, login, add/edit/soft-delete housemates, GitHub repo |
-| Member 2 | Expenses | Add Expense screen, split calculation, Expense List with search and edit |
-| Member 3 | Smart Settlement | Balance calculation, settlement algorithm, Settle Up screen, Payment table |
-| Member 4 | Reports | Dashboard, JFreeChart spending chart, PDF statement |
+| Jiajie | Login & Housemates | Database setup, House and Housemate tables, login, add/edit/soft-delete housemates, Recurring Bills, Manage Categories, GitHub repo |
+| Weiyu | Expenses | Add Expense screen, split calculation, Expense List with search and edit |
+| Zhiyee | Smart Settlement | Balance calculation, settlement algorithm, Settle Up screen, Payment table |
+| Kamali | Reports | Dashboard, JFreeChart spending chart, PDF statement |
 
 ## What you need
 
@@ -91,19 +91,28 @@ Everyone has their own local database. They stay in sync through `database/split
 1. **Before you start:** Fetch origin → Pull.
 2. **After each small piece of work:** tick your changed files, write a clear summary (e.g. `Add edit housemate dialog`), Commit to main, then **Push origin**.
 3. Push small and often, at least once a day.
-4. Got a conflict? Don't force anything. Ask Member 1 (repo owner) first.
+4. Got a conflict? Don't force anything. Ask Jiajie (repo owner) first.
 
 ## Status
 
 | Screen | Owner | Status |
 |---|---|---|
-| Log In | Member 1 | Done |
-| Manage Housemates | Member 1 | Done |
-| Add Expense | Member 2 | To do |
-| Expense List | Member 2 | To do |
-| Recurring Bills | Not assigned yet | To do |
-| Manage Categories | Not assigned yet | To do |
-| Settle Up (Smart Settlement) | Member 3 | To do |
-| Housemate Dashboard | Member 4 | Placeholder |
-| Admin Dashboard | Member 4 | Placeholder |
-| Reports + PDF export | Member 4 | To do |
+| Log In | Jiajie | Done |
+| Manage Housemates | Jiajie | Done |
+| Recurring Bills | Jiajie | Done |
+| Manage Categories | Jiajie | Done |
+| Add Expense | Weiyu | Done |
+| Expense List | Weiyu | Done |
+| Settle Up (Smart Settlement) | Zhiyee | Done |
+| Housemate Dashboard | Kamali | Done |
+| Admin Dashboard | Kamali | Done |
+| Reports + PDF export | Kamali | Done |
+
+### How Recurring Bills work
+
+- The admin adds a bill (e.g. House Rent, RM2,000, due on the 5th, paid by Ali) and chooses whether it starts this month or next month.
+- **Every login** checks for bills due this month and adds them to Expenses, split equally between all current housemates. If nobody logged in for a while, missed months (up to 12) are added too.
+- Each created expense is linked to its bill (`expense.recurring_bill_id`), so it is never added twice. Deleting it in the Expense List skips that month.
+- Editing a bill changes the months not created yet. Removing a bill keeps the expenses already created.
+- After the due date, housemates (except the payer) who still owe money are shown as **Overdue**. Dashboards can call `RecurringBillController.getOverdueHousemates()`.
+- A housemate who pays a recurring bill can't be removed until the bill gets a new payer. A category used by a recurring bill can't be removed.

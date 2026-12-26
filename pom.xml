@@ -23,13 +23,13 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>8.4.0</version>
         </dependency>
-        <!-- Charts (Member 4) -->
+        <!-- Charts (Kamali) -->
         <dependency>
             <groupId>org.jfree</groupId>
             <artifactId>jfreechart</artifactId>
             <version>1.5.4</version>
         </dependency>
-        <!-- PDF reports (Member 4) -->
+        <!-- PDF reports (Kamali) -->
         <dependency>
             <groupId>com.github.librepdf</groupId>
             <artifactId>openpdf</artifactId>
