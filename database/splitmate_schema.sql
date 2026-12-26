@@ -1,6 +1,6 @@
 -- =============================================================
 -- SplitMate database (BAXU 3113, Group B)
--- Owner: Member 1 (database setup)
+-- Owner: Jiajie (database setup)
 -- Run this whole file once in phpMyAdmin (SQL tab) or MySQL Workbench.
 -- WARNING: it drops and recreates the splitmate database.
 -- =============================================================
@@ -40,7 +40,7 @@ CREATE TABLE category (
     FOREIGN KEY (house_id) REFERENCES house(house_id)
 );
 
--- 4. RecurringBill (Member 1 creates it; admin screen built later) --
+-- 4. RecurringBill (Jiajie) ------------------------------
 CREATE TABLE recurring_bill (
     recurring_bill_id  INT AUTO_INCREMENT PRIMARY KEY,
     house_id           INT NOT NULL,
@@ -50,13 +50,14 @@ CREATE TABLE recurring_bill (
     category_id        INT NOT NULL,
     payer_id           INT NOT NULL,               -- e.g. Ali, the main tenant
     split_type         ENUM('EQUAL','CUSTOM','PERCENTAGE') NOT NULL DEFAULT 'EQUAL',
+    start_month        DATE NULL,                  -- first month to bill (1st of that month)
     is_deleted         TINYINT(1) NOT NULL DEFAULT 0,
     FOREIGN KEY (house_id)    REFERENCES house(house_id),
     FOREIGN KEY (category_id) REFERENCES category(category_id),
     FOREIGN KEY (payer_id)    REFERENCES user(user_id)
 );
 
--- 5. Expense (Member 2) --------------------------------------
+-- 5. Expense (Weiyu) --------------------------------------
 CREATE TABLE expense (
     expense_id         INT AUTO_INCREMENT PRIMARY KEY,
     house_id           INT NOT NULL,
@@ -86,7 +87,7 @@ CREATE TABLE expense_share (
     FOREIGN KEY (user_id)    REFERENCES user(user_id)
 );
 
--- 7. Payment (Member 3: Smart Settlement) --------------------
+-- 7. Payment (Zhiyee: Smart Settlement) --------------------
 CREATE TABLE payment (
     payment_id    INT AUTO_INCREMENT PRIMARY KEY,
     house_id      INT NOT NULL,

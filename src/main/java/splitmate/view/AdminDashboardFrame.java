@@ -16,9 +16,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * TEMPORARY Admin Dashboard so Member 1 can test login and Manage Housemates.
- * Member 4 will replace the centre of this screen with the real dashboard
- * (spending total, balances, overdue shares). Keep the button wiring.
+ * Admin Dashboard.
+ * Summary panel and charts in the centre: Kamali.
+ * Frame, Log Out and the Manage Housemates, Recurring Bills and Categories buttons: Jiajie.
  */
 public class AdminDashboardFrame extends JFrame {
 
@@ -31,18 +31,22 @@ public class AdminDashboardFrame extends JFrame {
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         root.add(UiUtil.title(houseName(me) + "   |   Admin: " + me.getFullName()),
                 BorderLayout.NORTH);
-        root.add(new JLabel("Dashboard content (Member 4) goes here.", JLabel.CENTER),
-                BorderLayout.CENTER);
+        root.add(new AdminSummaryPanel(), BorderLayout.CENTER);
 
-        JPanel buttons = new JPanel(new GridLayout(3, 2, 10, 10));
+        JPanel buttons = new JPanel(new GridLayout(0, 2, 10, 10));
         JButton manageHousemates = new JButton("Manage Housemates");
         JButton recurringBills = new JButton("Recurring Bills");
         JButton categories = new JButton("Categories");
         JButton reports = new JButton("Reports");
         JButton logout = new JButton("Log Out");
         JButton expenses = new JButton("Expenses");
+        JButton settleUp = new JButton("Settle Up");
+        
         expenses.addActionListener(e -> new ExpenseListFrame(this).setVisible(true));
+        settleUp.addActionListener(e -> new SettleUpFrame(this).setVisible(true));
+        
         buttons.add(expenses);
+        buttons.add(settleUp);
         buttons.add(manageHousemates);
         buttons.add(recurringBills);
         buttons.add(categories);
@@ -52,16 +56,16 @@ public class AdminDashboardFrame extends JFrame {
         setContentPane(root);
 
         manageHousemates.addActionListener(e -> new ManageHousematesFrame(this).setVisible(true));
-        recurringBills.addActionListener(e -> UiUtil.showInfo(this, "Recurring Bills: coming soon."));
-        categories.addActionListener(e -> UiUtil.showInfo(this, "Categories: coming soon."));
-        reports.addActionListener(e -> UiUtil.showInfo(this, "Reports: Member 4."));
+        recurringBills.addActionListener(e -> new RecurringBillsFrame(this).setVisible(true));
+        categories.addActionListener(e -> new ManageCategoriesFrame(this).setVisible(true));
+        reports.addActionListener(e -> new ReportsFrame(this).setVisible(true));
         logout.addActionListener(e -> {
             new LoginController().logout();
             new LoginFrame().setVisible(true);
             dispose();
         });
 
-        setSize(640, 420);
+        setSize(800, 600);
         setLocationRelativeTo(null);
     }
 

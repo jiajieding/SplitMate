@@ -13,8 +13,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * TEMPORARY Housemate Dashboard so login can be tested.
- * Member 4 replaces the centre with the real dashboard (totals, pie chart, recent expenses).
+ * Housemate Dashboard.
+ * Summary panel in the centre (totals, pie chart, recent expenses): Kamali.
+ * Frame and Log Out: Jiajie.
  */
 public class HousemateDashboardFrame extends JFrame {
 
@@ -27,14 +28,18 @@ public class HousemateDashboardFrame extends JFrame {
         root.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         root.add(UiUtil.title("Welcome, " + me.getFullName() + "   |   "
                 + AdminDashboardFrame.houseName(me)), BorderLayout.NORTH);
-        root.add(new JLabel("Dashboard content (Member 4) goes here.", JLabel.CENTER),
-                BorderLayout.CENTER);
+        root.add(new HousemateSummaryPanel(), BorderLayout.CENTER);
 
         JButton logout = new JButton("Log Out");
         JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton expenses = new JButton("Expenses");
         expenses.addActionListener(e -> new ExpenseListFrame(this).setVisible(true));
         south.add(expenses);
+        
+        JButton settleUp = new JButton("Settle Up");
+        settleUp.addActionListener(e -> new SettleUpFrame(this).setVisible(true));
+        south.add(settleUp);
+        
         south.add(logout);
         root.add(south, BorderLayout.SOUTH);
         setContentPane(root);
@@ -45,7 +50,7 @@ public class HousemateDashboardFrame extends JFrame {
             dispose();
         });
 
-        setSize(640, 420);
+        setSize(800, 600);
         setLocationRelativeTo(null);
     }
 }
