@@ -124,16 +124,18 @@ public class RecurringBillDAO {
         return names;
     }
 
-    /** The expense created from a bill for a month (deleted ones too), or null if none yet. */
+    /**
+     * The expense created from a bill for a month (deleted ones too), or null if none yet.
+     * Uses bill_month, not expense_date: a user can edit the date, but the billed month never changes.
+     */
     public MonthExpense findMonthExpense(int billId, YearMonth month) throws SQLException {
         String sql = "SELECT expense_id, is_deleted FROM expense "
-                + "WHERE recurring_bill_id = ? AND expense_date BETWEEN ? AND ? "
+                + "WHERE recurring_bill_id = ? AND bill_month = ? "
                 + "ORDER BY is_deleted, expense_id LIMIT 1";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, billId);
             ps.setDate(2, java.sql.Date.valueOf(month.atDay(1)));
-            ps.setDate(3, java.sql.Date.valueOf(month.atEndOfMonth()));
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? new MonthExpense(rs.getInt(1), rs.getBoolean(2)) : null;
             }
@@ -142,12 +144,12 @@ public class RecurringBillDAO {
 
     /**
      * Creates one month's expense for a bill, with its shares, in one transaction.
-     * The expense is linked to the bill (recurring_bill_id) so it is never created twice.
+     * The expense stores its bill (recurring_bill_id) and month (bill_month) so it is never created twice.
      */
     public int createMonthExpense(RecurringBill b, LocalDate date, String description, List<Share> shares)
             throws SQLException {
         String insertExpense = "INSERT INTO expense (house_id, paid_by, category_id, description, amount, "
-                + "expense_date, split_type, recurring_bill_id) VALUES (?, ?, ?, ?, ?, ?, 'EQUAL', ?)";
+                + "expense_date, split_type, recurring_bill_id, bill_month) VALUES (?, ?, ?, ?, ?, ?, 'EQUAL', ?, ?)";
         String insertShare = "INSERT INTO expense_share (expense_id, user_id, share_amount) VALUES (?, ?, ?)";
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);   // closing without commit rolls back
@@ -160,6 +162,7 @@ public class RecurringBillDAO {
                 ps.setBigDecimal(5, b.amount());
                 ps.setDate(6, java.sql.Date.valueOf(date));
                 ps.setInt(7, b.id());
+                ps.setDate(8, java.sql.Date.valueOf(YearMonth.from(date).atDay(1)));
                 ps.executeUpdate();
                 try (ResultSet keys = ps.getGeneratedKeys()) {
                     keys.next();
