@@ -3,7 +3,7 @@
 **Housemate Expense Sharing and Smart Settlement System**
 BAXU 3113 Object Oriented Programming · Group B · S1G1
 
-SplitMate is a Java Swing desktop application that lets housemates record shared expenses, split them fairly and settle debts with the fewest payments (Smart Settlement). It uses the MVC pattern, a MySQL database with 7 tables, JFreeChart for charts and OpenPDF for PDF reports.
+SplitMate is a Java Swing desktop application that lets housemates record shared expenses, split them fairly and settle debts with fewer payments (Smart Settlement). It uses the MVC pattern, a MySQL database with 7 tables, JFreeChart for charts and OpenPDF for PDF reports.
 
 ## Team
 
@@ -30,7 +30,8 @@ Each member owns one part, from database to screen, so everyone can explain thei
 3. **Create the database.** Go to `http://localhost/phpmyadmin` → **SQL** tab → paste the whole of `database/splitmate_schema.sql` → **Go**.
 4. **Open the project in Eclipse.** File → Import → Maven → **Existing Maven Projects** → choose the `SplitMate` folder → Finish. Wait for the libraries to download.
    Do not create a new Java project and copy files in: the libraries will not download.
-5. **Run it.** Open `src/main/java/splitmate/Main.java` → right-click → Run As → Java Application.
+5. **Optional: load the demo data.** Run `database/splitmate_demo_data.sql` in the same way for two months of sample expenses. It replaces all current data, and `dina` becomes a former housemate who cannot log in.
+6. **Run it.** Open `src/main/java/splitmate/Main.java` → right-click → Run As → Java Application.
 
 If your MySQL has a password, put it in `src/main/resources/db.properties` on your computer only. **Never push a password**: this repository is public.
 
@@ -60,7 +61,8 @@ src/main/java/splitmate/
 ├── view/            Swing screens only: LoginFrame, ManageHousematesFrame, ...
 └── util/            DBConnection, PasswordHasher, Session, ValidationException
 database/
-└── splitmate_schema.sql   creates all 7 tables + demo data
+├── splitmate_schema.sql      creates all 7 tables + starter data
+└── splitmate_demo_data.sql   two months of sample data for the presentation
 ```
 
 Database tables: `house`, `user`, `category`, `expense`, `expense_share`, `payment`, `recurring_bill`.
@@ -112,7 +114,7 @@ Everyone has their own local database. They stay in sync through `database/split
 
 - The admin adds a bill (e.g. House Rent, RM2,000, due on the 5th, paid by Ali) and chooses whether it starts this month or next month.
 - **Every login** checks for bills due this month and adds them to Expenses, split equally between all current housemates. If nobody logged in for a while, missed months (up to 12) are added too.
-- Each created expense is linked to its bill (`expense.recurring_bill_id`), so it is never added twice. Deleting it in the Expense List skips that month.
+- Each created expense stores its bill (`expense.recurring_bill_id`) and the month billed (`expense.bill_month`), so it is never added twice, even if someone edits its date. Deleting it in the Expense List skips that month.
 - Editing a bill changes the months not created yet. Removing a bill keeps the expenses already created.
 - After the due date, housemates (except the payer) who still owe money are shown as **Overdue**. Dashboards can call `RecurringBillController.getOverdueHousemates()`.
 - A housemate who pays a recurring bill can't be removed until the bill gets a new payer. A category used by a recurring bill can't be removed.

@@ -68,6 +68,7 @@ CREATE TABLE expense (
     expense_date       DATE NOT NULL,
     split_type         ENUM('EQUAL','CUSTOM','PERCENTAGE') NOT NULL DEFAULT 'EQUAL',
     recurring_bill_id  INT NULL,
+    bill_month         DATE NULL,                  -- month billed (1st of month), only for recurring bills
     is_deleted         TINYINT(1) NOT NULL DEFAULT 0,
     created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (house_id)          REFERENCES house(house_id),

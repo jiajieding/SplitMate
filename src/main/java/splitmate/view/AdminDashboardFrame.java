@@ -1,14 +1,12 @@
 package splitmate.view;
 
+import splitmate.controller.HouseController;
 import splitmate.controller.LoginController;
-import splitmate.dao.HouseDAO;
-import splitmate.model.House;
 import splitmate.model.User;
 import splitmate.util.Session;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.sql.SQLException;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -69,12 +67,8 @@ public class AdminDashboardFrame extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    /** Shared by the dashboards and the Reports screen. */
     static String houseName(User me) {
-        try {
-            House house = new HouseDAO().findById(me.getHouseId());
-            return house == null ? "SplitMate" : house.getHouseName();
-        } catch (SQLException e) {
-            return "SplitMate";
-        }
+        return new HouseController().getHouseName(me);
     }
 }
